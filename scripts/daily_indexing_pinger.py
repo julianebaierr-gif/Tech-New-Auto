@@ -177,9 +177,14 @@ def ping_search_engines():
         print(f"[SITEMAP CHECK] Failed to fetch sitemap: {e}")
 
 if __name__ == "__main__":
-    print(f"=== COMPORS DAILY INDEXING & CRAWL ENFORCER ({datetime.now().strftime('%Y-%m-%d %H:%M:%S')}) ===")
-    all_urls = get_all_website_urls()
-    ping_google_indexing(all_urls)
-    ping_indexnow(all_urls)
+    print(f"=== COMPORS INDEXNOW PING ({datetime.now().strftime('%Y-%m-%d %H:%M:%S')}) ===")
+    # Only tell IndexNow about articles that changed in this push (CHANGED_SLUGS is set by the
+    # workflow from git diff). Bing warns against re-submitting the whole site in batches.
+    changed = [x.strip() for x in os.environ.get("CHANGED_SLUGS", "").split() if x.strip()]
+    if changed:
+        urls = [f"{SITE_URL}/{slug}/" for slug in changed] + [f"{SITE_URL}/"]
+        ping_indexnow(urls)
+    else:
+        print("[INDEXNOW] No changed articles in this push; nothing to submit.")
     ping_search_engines()
-    print("=== DAILY INDEXING RUN FINISHED ===\n")
+    print("=== RUN FINISHED ===\n")

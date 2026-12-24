@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 2
 
       - name: Setup Python
         uses: actions/setup-python@v5.4.0
@@ -29,8 +31,15 @@ jobs:
           pip install --upgrade pip
           pip install requests oauth2client httplib2 google-auth
 
+      - name: List changed articles
+        id: changed
+        run: |
+          slugs=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- content/posts | sed -E 's#content/posts/(.*)\.json#\1#' | tr '\n' ' ')
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+
       - name: Run Indexing & Crawl Ping
         env:
+          CHANGED_SLUGS: ${{ steps.changed.outputs.slugs }}
           GOOGLE_INDEXING_KEY: ${{ secrets.GOOGLE_INDEXING_KEY }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           SITE_URL: "https://www.compors.com"
