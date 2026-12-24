@@ -1,7 +1,7 @@
 import Script from "next/script";
 import { GA_MEASUREMENT_ID, ADSENSE_CLIENT } from "@/lib/site";
 
-// Loaded after the page is interactive so they do not slow first paint.
+// Loaded after hydration so they do not block first paint.
 export default function ThirdPartyScripts() {
   return (
     <>
@@ -9,9 +9,9 @@ export default function ThirdPartyScripts() {
         <>
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-            strategy="lazyOnload"
+            strategy="afterInteractive"
           />
-          <Script id="ga4" strategy="lazyOnload">
+          <Script id="ga4" strategy="afterInteractive">
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
           </Script>
         </>
@@ -21,7 +21,7 @@ export default function ThirdPartyScripts() {
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
           crossOrigin="anonymous"
-          strategy="lazyOnload"
+          strategy="afterInteractive"
         />
       )}
     </>
