@@ -33,6 +33,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/portal-desk', '/portal-desk/', '/*?s=*', '/*?*'],
       },
     ],
-    sitemap: baseUrl + '/sitemap.xml',
+    sitemap: [baseUrl + '/sitemap.xml', baseUrl + '/feed.xml'],
   };
 }

@@ -229,7 +229,7 @@ export default async function BlogPostPage({ params }: Props) {
           {post.excerpt}
         </p>
 
-        <div className="flex items-center justify-between border-y border-slate-200 py-3.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-y border-slate-200 py-3.5 text-xs">
           <p className="text-slate-600">
             By{" "}
             <Link href="/about/" className="font-bold text-slate-900 hover:text-blue-600">

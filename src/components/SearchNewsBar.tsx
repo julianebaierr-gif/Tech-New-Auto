@@ -76,8 +76,8 @@ export default function SearchNewsBar({ initialPosts }: Props) {
             setIsOpen(true);
             fetchIndex();
           }}
-          placeholder="SEARCH NEWS..."
-          className="w-full pl-10 pr-9 py-2 rounded-lg bg-[#070d1d] hover:bg-[#0b1426] focus:bg-[#0b1426] border border-slate-700/80 focus:border-blue-500 text-slate-100 placeholder:text-slate-400 placeholder:font-black placeholder:tracking-wider placeholder:text-xs text-xs font-semibold tracking-wide transition-all shadow-inner outline-none"
+          placeholder="Search articles..." aria-label="Search articles"
+          className="w-full pl-10 pr-9 py-2 rounded-lg bg-[#070d1d] hover:bg-[#0b1426] focus:bg-[#0b1426] border border-slate-700/80 focus:border-blue-500 text-slate-100 placeholder:text-slate-400 placeholder:font-semibold placeholder:text-xs text-xs font-semibold tracking-wide transition-all shadow-inner outline-none"
         />
         {query && (
           <button
