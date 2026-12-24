@@ -10,7 +10,7 @@ export default function MainHeader() {
           <div className="relative h-11 w-11 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl overflow-hidden shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300 shrink-0 bg-[#060b18] border border-blue-500/30 flex items-center justify-center p-1 sm:p-1.5">
             <img
               src="/logo-icon.png"
-              alt="Com Pors Official Logo"
+              alt=""
               width={56}
               height={56}
               className="w-full h-full object-contain"
@@ -27,7 +27,7 @@ export default function MainHeader() {
               </span>
             </div>
             <p className="text-[11px] sm:text-xs text-slate-500 font-medium tracking-wide mt-0.5 line-clamp-1 sm:line-clamp-none">
-              Systems Architecture &bull; Artificial Intelligence &bull; Computing Frontiers
+              Networking, hardware, security and AI tools, explained
             </p>
           </div>
         </Link>

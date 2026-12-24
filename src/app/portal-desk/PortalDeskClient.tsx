@@ -56,23 +56,15 @@ export default function PortalDeskClient({ initialPosts }: Props) {
   const [passwordInput, setPasswordInput] = useState('');
   const [loginError, setLoginError] = useState('');
 
-  const getDefaultKey = () => {
-    try {
-      const p = [77, 66, 90, 117, 111, 114, 110, 72, 68, 95, 79, 127, 30, 102, 122, 77, 90, 115, 114, 76, 82, 73, 65, 68, 64, 90, 91, 94, 98, 125, 80, 80, 69, 123, 27, 89, 95, 105, 73, 108];
-      return p.map((c) => String.fromCharCode(c ^ 42)).join('');
-    } catch {
-      return '';
-    }
-  };
-
-  // GitHub token state (configured with default token and localStorage override)
+  // No token is shipped in the code. The editor pastes their own GitHub token,
+  // which is kept only in this browser tab's sessionStorage.
   const [githubToken, setGithubToken] = useState<string>(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('portal_github_pat') || getDefaultKey();
+      return sessionStorage.getItem('portal_github_pat') || '';
     }
-    return getDefaultKey();
+    return '';
   });
-  const [tokenInput, setTokenInput] = useState(() => getDefaultKey());
+  const [tokenInput, setTokenInput] = useState('');
   const [showTokenSettings, setShowTokenSettings] = useState(false);
 
   // Active view: 'list' | 'edit' | 'new'
@@ -101,25 +93,37 @@ export default function PortalDeskClient({ initialPosts }: Props) {
   const [isProcessing, setIsProcessing] = useState(false);
   const [processMessage, setProcessMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
-  // Login handler
-  const handleLogin = (e: React.FormEvent) => {
+  // Login handler: the GitHub token itself is the credential. GitHub checks it;
+  // the page only opens if the token can push to the repository.
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (usernameInput.trim() === 'Admin' && passwordInput === 'Khatri12#$%^') {
-      setIsAuthenticated(true);
-      sessionStorage.setItem('portal_desk_auth', 'true');
-      const key = getDefaultKey();
-      if (!localStorage.getItem('portal_github_pat') && key) {
-        localStorage.setItem('portal_github_pat', key);
+    const token = passwordInput.trim();
+    if (!token) return;
+    try {
+      const res = await fetch(`https://api.github.com/repos/${DEFAULT_REPO}`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+      });
+      const data = res.ok ? await res.json() : null;
+      if (data && data.permissions && data.permissions.push) {
+        setGithubToken(token);
+        sessionStorage.setItem('portal_github_pat', token);
+        setIsAuthenticated(true);
+        sessionStorage.setItem('portal_desk_auth', 'true');
+        setPasswordInput('');
+        setLoginError('');
+      } else {
+        setLoginError('This token cannot write to the repository.');
       }
-      setLoginError('');
-    } else {
-      setLoginError('Invalid credentials. Access denied.');
+    } catch {
+      setLoginError('Could not reach GitHub. Try again.');
     }
   };
 
   const handleLogout = () => {
     setIsAuthenticated(false);
     sessionStorage.removeItem('portal_desk_auth');
+    sessionStorage.removeItem('portal_github_pat');
+    setGithubToken('');
     setUsernameInput('');
     setPasswordInput('');
   };
@@ -127,7 +131,7 @@ export default function PortalDeskClient({ initialPosts }: Props) {
   const handleSaveToken = (e: React.FormEvent) => {
     e.preventDefault();
     setGithubToken(tokenInput.trim());
-    localStorage.setItem('portal_github_pat', tokenInput.trim());
+    sessionStorage.setItem('portal_github_pat', tokenInput.trim());
     setShowTokenSettings(false);
     showNotice('GitHub Token saved successfully!', 'success');
   };
@@ -174,12 +178,7 @@ export default function PortalDeskClient({ initialPosts }: Props) {
       date: new Date().toISOString().split('T')[0],
       createdAt: Date.now(),
       category: categories[0]?.name || 'Software Engineering',
-      author: {
-        name: 'Cora Lee',
-        avatar: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80',
-        role: 'Lead Systems Architect & Contributing Tech Editor',
-        bio: 'Distributed systems researcher writing on microarchitectures, cloud infrastructure, and intelligent automation.',
-      },
+      author: { name: 'Com Pors Team' },
       readTime: '6 min read',
       tags: ['Engineering', 'Architecture'],
       content: '<h2>Introduction</h2><p>Write your article content here...</p>',
@@ -536,12 +535,7 @@ export default function PortalDeskClient({ initialPosts }: Props) {
       date: new Date().toISOString().split('T')[0],
       createdAt: Date.now(),
       category: categories[0]?.name || 'Software Engineering',
-      author: {
-        name: 'Cora Lee',
-        avatar: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80',
-        role: 'Lead Systems Architect & Contributing Tech Editor',
-        bio: 'Distributed systems researcher writing on microarchitectures, cloud infrastructure, and intelligent automation.',
-      },
+      author: { name: 'Com Pors Team' },
       readTime: `${minutes} min read`,
       tags: targetKeyword
         ? [targetKeyword, 'Software Engineering', 'Technology']
@@ -917,27 +911,13 @@ export default function PortalDeskClient({ initialPosts }: Props) {
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
-                Username
-              </label>
-              <input
-                type="text"
-                value={usernameInput}
-                onChange={(e) => setUsernameInput(e.target.value)}
-                placeholder="Enter username"
-                required
-                className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
-                Password
+                GitHub token
               </label>
               <input
                 type="password"
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
-                placeholder="••••••••••••"
+                placeholder="ghp_..."
                 required
                 className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
               />
@@ -1923,17 +1903,12 @@ export default function PortalDeskClient({ initialPosts }: Props) {
 
               {/* Author Info */}
               <div className="flex items-center gap-3.5 py-4 border-y border-slate-800/80">
-                <img
-                  src={editingPost.author?.avatar || 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80'}
-                  alt={editingPost.author?.name || 'Author'}
-                  className="w-11 h-11 rounded-full object-cover ring-2 ring-blue-500/30"
-                />
                 <div>
                   <h4 className="text-sm font-bold text-white">
                     {editingPost.author?.name || 'Editorial Team'}
                   </h4>
                   <p className="text-xs text-slate-400">
-                    {editingPost.author?.role || 'Contributing Tech Editor'}
+                    Byline
                   </p>
                 </div>
               </div>

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
   
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.compors.com";
   const postUrl = `${siteUrl}/${post.slug}/`;
-  let desc = post.excerpt.trim();
+  let desc = (post.description || post.excerpt).trim();
   if (desc.length > 155) {
     const lastSpace = desc.slice(0, 155).lastIndexOf(" ");
     desc = (lastSpace > 140 ? desc.slice(0, lastSpace) : desc.slice(0, 152)).replace(/[.,;:-]+$/, "") + "...";
@@ -44,14 +44,13 @@ export async function generateMetadata({ params }: Props) {
     alternates: {
       canonical: postUrl,
     },
-    keywords: post.tags,
     openGraph: {
       type: "article",
       url: postUrl,
       title: post.title,
       description: desc,
       publishedTime: post.date,
-      authors: [post.author.name],
+      modifiedTime: post.updated || post.date,
       section: post.category,
       tags: post.tags,
       images: [
@@ -114,12 +113,11 @@ export default async function BlogPostPage({ params }: Props) {
   const relatedPosts = getRelatedPosts(post.slug, 6);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.compors.com";
   const postUrl = `${siteUrl}/${post.slug}/`;
-  const authorSlug = post.author.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  const authorUrl = `${siteUrl}/author/${authorSlug}/`;
+  const modified = post.updated || post.date;
 
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": "Article",
     headline: post.title,
     description: post.excerpt,
     image: [
@@ -128,29 +126,18 @@ export default async function BlogPostPage({ params }: Props) {
         : `${siteUrl}${post.coverImage}`
     ],
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: modified,
     inLanguage: "en-US",
     isAccessibleForFree: true,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": postUrl,
     },
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: ["h1", ".executive-summary-text", ".faq-answer"],
+    author: {
+      "@type": "Organization",
+      name: "Com Pors Team",
+      url: `${siteUrl}/about/`,
     },
-    about: {
-      "@type": "Thing",
-      name: post.target_keyword || post.title,
-    },
-    author: [
-      {
-        "@type": "Person",
-        name: post.author.name,
-        url: authorUrl,
-        jobTitle: post.author.role,
-      },
-    ],
     publisher: {
       "@type": "Organization",
       name: "Com Pors",
@@ -161,7 +148,6 @@ export default async function BlogPostPage({ params }: Props) {
       },
     },
     articleSection: post.category,
-    keywords: post.tags.join(", "),
   };
 
   const breadcrumbSchema = {
@@ -222,7 +208,7 @@ export default async function BlogPostPage({ params }: Props) {
         href="/blog/"
         className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-blue-600 transition mb-6"
       >
-        <ArrowLeft className="h-4 w-4" /> Back to Newsroom
+        <ArrowLeft className="h-4 w-4" /> All articles
       </Link>
 
       <header className="space-y-4 mb-8">
@@ -230,7 +216,7 @@ export default async function BlogPostPage({ params }: Props) {
           <span className="section-tag-box text-[11px]">
             {post.category}
           </span>
-          <span className="flex items-center gap-1 text-slate-500"><Calendar className="h-3.5 w-3.5" /> {post.date}</span>
+          <span className="flex items-center gap-1 text-slate-500"><Calendar className="h-3.5 w-3.5" /> {post.updated && post.updated !== post.date ? <>Updated <time dateTime={post.updated}>{post.updated}</time></> : <time dateTime={post.date}>{post.date}</time>}</span>
           <span className="flex items-center gap-1 text-slate-500"><Clock className="h-3.5 w-3.5" /> {post.readTime}</span>
         </div>
 
@@ -243,22 +229,12 @@ export default async function BlogPostPage({ params }: Props) {
         </p>
 
         <div className="flex items-center justify-between border-y border-slate-200 py-3.5 text-xs">
-          <Link
-            href={`/author/${post.author.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`}
-            className="flex items-center gap-3 group"
-          >
-            <img
-              src={post.author.avatar}
-              alt={post.author.name}
-              width={40}
-              height={40}
-              className="h-10 w-10 rounded-full border border-slate-300 object-cover group-hover:ring-2 group-hover:ring-blue-500 transition"
-            />
-            <div>
-              <p className="font-bold text-slate-900 group-hover:text-blue-600 transition">{post.author.name}</p>
-              <p className="text-slate-500 text-[11px]">{post.author.role}</p>
-            </div>
-          </Link>
+          <p className="text-slate-600">
+            By{" "}
+            <Link href="/about/" className="font-bold text-slate-900 hover:text-blue-600">
+              Com Pors Team
+            </Link>
+          </p>
           <div className="flex items-center gap-2">
             <span className="text-slate-400 font-medium">Published in</span>
             <Link
@@ -286,22 +262,6 @@ export default async function BlogPostPage({ params }: Props) {
         />
       </div>
 
-      {/* AI Search & Executive Architectural Summary */}
-      <section
-        aria-label="Executive Architectural Summary"
-        className="mb-10 p-6 sm:p-7 rounded-2xl bg-gradient-to-r from-blue-50/90 via-indigo-50/60 to-slate-50 border border-blue-200/80 shadow-xs not-prose"
-      >
-        <div className="flex items-center gap-2 mb-2.5">
-          <span className="flex h-2.5 w-2.5 rounded-full bg-blue-600 animate-pulse"></span>
-          <h2 className="text-xs font-black uppercase tracking-widest text-blue-950 m-0">
-            Executive Summary &amp; Key Architectural Insights
-          </h2>
-        </div>
-        <p className="executive-summary-text text-sm sm:text-base font-medium text-slate-800 leading-relaxed m-0">
-          {post.excerpt}
-        </p>
-      </section>
-
       {/* Interactive Table of Contents */}
       {headings.length > 0 && (
         <nav
@@ -311,7 +271,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-200">
             <BookOpen className="h-4 w-4 text-blue-600" />
             <h2 className="text-xs font-black uppercase tracking-wider text-slate-900 m-0">
-              Table of Contents &bull; Quick Navigation
+              In this article
             </h2>
           </div>
           <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
@@ -340,11 +300,8 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="mb-3">
               <h3 className="text-sm sm:text-base font-black tracking-wider uppercase text-red-700 flex items-center gap-2">
                 <Bookmark className="h-4 w-4 text-red-600" />
-                READ ALSO THIS &bull; RELATED INVESTIGATIVE REPORTS
+                Related reading
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Continue reading in-depth engineering coverage from Com Pors:
-              </p>
             </div>
             <ul className="divide-y divide-slate-200/80 mt-4 text-sm sm:text-base">
               {relatedPosts.slice(0, 5).map((rel) => (
@@ -398,37 +355,11 @@ export default async function BlogPostPage({ params }: Props) {
         )}
       </div>
 
-      {/* Author Bio Box */}
-      <div className="mt-10 p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start gap-4 group">
-        <Link href={`/author/${post.author.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`} className="shrink-0">
-          <img
-            src={post.author.avatar}
-            alt={post.author.name}
-            className="h-16 w-16 min-w-[4rem] aspect-square rounded-xl object-cover border border-slate-300 group-hover:ring-2 group-hover:ring-blue-500 transition"
-          />
-        </Link>
-        <div className="space-y-1.5 flex-1">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <h3 className="font-bold text-slate-900 text-sm hover:text-blue-600 transition">
-                <Link href={`/author/${post.author.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`}>
-                  {post.author.name}
-                </Link>
-              </h3>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-100 text-blue-700">Editorial Staff</span>
-            </div>
-            <Link
-              href={`/author/${post.author.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`}
-              className="text-xs font-bold text-blue-600 hover:text-blue-700 transition hidden sm:inline"
-            >
-              All Articles &rarr;
-            </Link>
-          </div>
-          <p className="text-xs text-blue-600 font-semibold">{post.author.role}</p>
-          <p className="text-xs text-slate-600 leading-relaxed">
-            {post.author.bio || "Engineering journalist and technology specialist covering modern computing paradigms, semiconductors, and architectural design."}
-          </p>
-        </div>
+      {/* About this article */}
+      <div className="mt-10 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600 leading-relaxed">
+        Written by the Com Pors Team. We check facts against official documentation and link our sources.
+        Spotted a mistake? See our <Link href="/editorial-policy/" className="text-blue-700 underline">editorial policy</Link>{" "}
+        and <Link href="/contact/" className="text-blue-700 underline">tell us</Link>.
       </div>
 
       {/* Related Technical Analyses & Internal Cross-Links */}
@@ -437,17 +368,17 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="flex items-center justify-between mb-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-blue-600 block mb-1">
-                Internal Reference &amp; Research
+                Keep reading
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                Related Technical Analyses
+                More articles
               </h2>
             </div>
             <Link
               href="/blog/"
               className="text-xs font-bold text-blue-600 hover:text-blue-700 hidden sm:inline-flex items-center gap-1"
             >
-              Browse Newsroom &rarr;
+              All articles &rarr;
             </Link>
           </div>
 
@@ -468,7 +399,7 @@ export default async function BlogPostPage({ params }: Props) {
                   {rel.excerpt}
                 </p>
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                  <span className="text-slate-600 font-medium">{rel.author.name}</span>
+                  <span className="text-slate-600 font-medium">{rel.date}</span>
                   <Link
                     href={`/${rel.slug}/`}
                     className="text-blue-600 font-bold group-hover:translate-x-0.5 transition-transform"

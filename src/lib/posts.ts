@@ -11,18 +11,15 @@ export interface Post {
   slug: string;
   title: string;
   excerpt: string;
+  description?: string;
   target_keyword?: string;
   coverImage: string;
   coverImageAlt?: string;
   date: string;
+  updated?: string;
   createdAt?: number;
   category: string;
-  author: {
-    name: string;
-    avatar: string;
-    role: string;
-    bio?: string;
-  };
+  author: { name: string };
   readTime: string;
   tags: string[];
   content: string;
@@ -38,6 +35,9 @@ export function getPostImageAlt(post: Post): string {
 }
 
 const postsDirectory = path.join(process.cwd(), 'content/posts');
+
+// There are no named staff writers; every article is credited to the team.
+const TEAM_AUTHOR = { name: 'Com Pors Team' };
 
 export function getAllPosts(): Post[] {
   if (!fs.existsSync(postsDirectory)) {
@@ -60,6 +60,7 @@ export function getAllPosts(): Post[] {
           slug: fileName.replace(/\.json$/, ''),
           createdAt: timestamp,
           ...data,
+          author: TEAM_AUTHOR,
         } as Post;
       } else {
         const fileContents = fs.readFileSync(fullPath, 'utf8');
@@ -73,11 +74,7 @@ export function getAllPosts(): Post[] {
           date: data.date || new Date().toISOString().split('T')[0],
           createdAt: timestamp,
           category: data.category || 'Tech & AI',
-          author: data.author || {
-            name: 'Com Pors AI',
-            avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-            role: 'Automated Tech Analyst',
-          },
+          author: TEAM_AUTHOR,
           readTime: data.readTime || '4 min read',
           tags: data.tags || ['Technology', 'AI', 'Innovation'],
           content: content,
@@ -98,41 +95,6 @@ export function getPostBySlug(slug: string): Post | null {
   return posts.find((p) => p.slug === slug) || null;
 }
 
-export interface Author {
-  slug: string;
-  name: string;
-  avatar: string;
-  role: string;
-  bio: string;
-  twitter?: string;
-  github?: string;
-}
-
-export const AUTHORS: Author[] = [
-  {
-    slug: 'cora-lee',
-    name: 'Cora Lee',
-    avatar: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80',
-    role: 'Lead Systems Architect & Contributing Tech Editor',
-    bio: 'Former kernel engineer and distributed systems researcher writing on microarchitectures, cloud infrastructure, and intelligent automation.',
-    twitter: 'https://twitter.com',
-    github: 'https://github.com',
-  },
-  {
-    slug: 'kellie-anne',
-    name: 'Kellie Anne',
-    avatar: 'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=400&q=80',
-    role: 'Principal AI & Silicon Research Analyst',
-    bio: 'Hardware benchmark specialist and AI infrastructure journalist tracking frontier models, neuromorphic semiconductors, and quantum engineering.',
-    twitter: 'https://twitter.com',
-    github: 'https://github.com',
-  },
-];
-
-export function getAuthors(): Author[] {
-  return AUTHORS;
-}
-
 export interface SearchItem {
   slug: string;
   title: string;
@@ -149,18 +111,6 @@ export function getSearchIndex(): SearchItem[] {
     date: p.date,
     tags: p.tags,
   }));
-}
-
-export function getAuthorBySlug(slug: string): Author | null {
-  return AUTHORS.find((a) => a.slug === slug || a.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === slug) || null;
-}
-
-export function getPostsByAuthor(authorNameOrSlug: string): Post[] {
-  const posts = getAllPosts();
-  return posts.filter((p) => {
-    const slugified = p.author.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    return slugified === authorNameOrSlug || p.author.name.toLowerCase() === authorNameOrSlug.toLowerCase();
-  });
 }
 
 export function getPostsByCategory(categorySlug: string): Post[] {

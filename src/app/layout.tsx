@@ -22,17 +22,14 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Com Pors | Tech Intelligence & Systems",
+    default: "Com Pors | Tech Guides for Networking, PCs and Security",
     template: "%s | Com Pors",
   },
-  description: "Independent tech journalism reporting on emerging AI models, software architecture, semiconductors, cybersecurity, and future computing.",
+  description: "Plain-English guides to home networking, remote desktop, PC and Mac problems, computer hardware, security basics and AI text detectors.",
 
-  authors: [
-    { name: "Cora Lee", url: `${siteUrl}/author/cora-lee/` },
-    { name: "Kellie Anne", url: `${siteUrl}/author/kellie-anne/` },
-  ],
+  authors: [{ name: "Com Pors Team", url: `${siteUrl}/about/` }],
   creator: "Com Pors",
-  publisher: "Com Pors Editorial Board",
+  publisher: "Com Pors",
   formatDetection: {
     email: false,
     address: false,
@@ -43,22 +40,21 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Com Pors",
-    title: "Com Pors | Leading Tech Intelligence, AI & Systems Architecture",
-    description: "Independent tech journalism reporting on emerging AI models, software architecture, semiconductors, cybersecurity, and future computing.",
+    title: "Com Pors | Tech Guides for Networking, PCs and Security",
+    description: "Plain-English guides to home networking, remote desktop, PC and Mac problems, computer hardware, security basics and AI text detectors.",
     images: [
       {
         url: `${siteUrl}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "Com Pors - Leading Tech Intelligence and Engineering Insights",
+        alt: "Com Pors",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Com Pors | Leading Tech Intelligence, AI & Systems Architecture",
-    description: "Independent tech journalism reporting on emerging AI models, software architecture, semiconductors, cybersecurity, and future computing.",
-    creator: "@compors",
+    title: "Com Pors | Tech Guides for Networking, PCs and Security",
+    description: "Plain-English guides to home networking, remote desktop, PC and Mac problems, computer hardware, security basics and AI text detectors.",
     images: [`${siteUrl}/og-image.jpg`],
   },
   robots: {
@@ -104,9 +100,8 @@ const organizationSchema = {
     width: 600,
     height: 60,
   },
+  email: "williamcheeke4@gmail.com",
   publishingPrinciples: `${siteUrl}/editorial-policy/`,
-  ethicsPolicy: `${siteUrl}/editorial-policy/`,
-  diversityPolicy: `${siteUrl}/about/`,
   correctionsPolicy: `${siteUrl}/editorial-policy/`,
 };
 

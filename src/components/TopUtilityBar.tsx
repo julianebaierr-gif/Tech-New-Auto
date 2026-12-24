@@ -19,7 +19,7 @@ export default function TopUtilityBar() {
               <span className="text-slate-600 hidden sm:inline shrink-0">&bull;</span>
               <div className="hidden sm:inline-flex items-center gap-1.5 text-slate-300 overflow-hidden text-ellipsis whitespace-nowrap">
                 <span className="inline-flex items-center gap-1 text-amber-400 font-bold uppercase text-[10px] tracking-wider shrink-0">
-                  <Flame className="h-3.5 w-3.5 fill-current" /> Trending:
+                  <Flame className="h-3.5 w-3.5 fill-current" /> New:
                 </span>
                 <Link
                   href={`/${trendingPost.slug}/`}

@@ -10,7 +10,7 @@ export default function BreakingTicker() {
       <div className="max-w-7xl mx-auto flex items-center gap-3">
         <div className="flex items-center gap-1.5 bg-blue-600 text-white px-2.5 py-1 rounded font-extrabold text-[11px] tracking-wider whitespace-nowrap shadow-xs z-10 shrink-0">
           <Zap className="h-3 w-3 fill-current" />
-          FLASH DISPATCH
+          LATEST
         </div>
         <div className="flex-1 overflow-hidden relative">
           <div className="animate-ticker flex items-center gap-8 text-slate-600">

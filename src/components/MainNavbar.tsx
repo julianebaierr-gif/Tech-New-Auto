@@ -173,18 +173,18 @@ export default function MainNavbar() {
                   About Us
                 </Link>
                 <Link
-                  href="/authors/"
+                  href="/editorial-policy/"
                   onClick={closeMenu}
                   className="px-3 py-2 rounded-lg bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-blue-700"
                 >
-                  Our Authors
+                  Editorial Policy
                 </Link>
                 <Link
                   href="/contact/"
                   onClick={closeMenu}
                   className="px-3 py-2 rounded-lg bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-blue-700"
                 >
-                  Contact Desk
+                  Contact
                 </Link>
                 <Link
                   href="/privacy-policy/"
