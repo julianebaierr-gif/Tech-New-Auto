@@ -67,6 +67,8 @@ export default function BlogListPage() {
               <div className="h-52 relative overflow-hidden bg-slate-100">
                 <img
                   src={coverSrc(post.coverImage, 600)}
+                  loading="lazy"
+                  decoding="async"
                   alt={post.coverImageAlt || post.title}
                   width={600}
                   height={350}

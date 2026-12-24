@@ -50,6 +50,8 @@ export default function HomePage() {
               <div className="h-72 sm:h-96 relative overflow-hidden bg-slate-100 aspect-16/9">
                 <img
                   src={coverSrc(leadPost.coverImage, 800)}
+                  srcSet={`${coverSrc(leadPost.coverImage, 480)} 480w, ${coverSrc(leadPost.coverImage, 800)} 800w`}
+                  sizes="(max-width: 1024px) 100vw, 800px"
                   alt={leadPost.coverImageAlt || leadPost.title}
                   width={800}
                   height={450}
@@ -112,6 +114,8 @@ export default function HomePage() {
                 <div className="w-24 h-20 shrink-0 rounded-lg overflow-hidden bg-slate-100">
                   <img
                     src={coverSrc(post.coverImage, 200)}
+                    loading="lazy"
+                    decoding="async"
                     alt={post.coverImageAlt || post.title}
                     width={96}
                     height={80}
@@ -153,6 +157,8 @@ export default function HomePage() {
                     <div className="h-52 relative overflow-hidden bg-slate-100">
                       <img
                         src={coverSrc(featured.coverImage, 600)}
+                        loading="lazy"
+                        decoding="async"
                         alt={featured.coverImageAlt || featured.title}
                         width={600}
                         height={300}
@@ -229,6 +235,8 @@ export default function HomePage() {
                     <div className="h-52 relative overflow-hidden bg-slate-100">
                       <img
                         src={coverSrc(featured.coverImage, 600)}
+                        loading="lazy"
+                        decoding="async"
                         alt={featured.coverImageAlt || featured.title}
                         width={600}
                         height={300}
@@ -305,6 +313,8 @@ export default function HomePage() {
                     <div className="h-52 relative overflow-hidden bg-slate-100">
                       <img
                         src={coverSrc(featured.coverImage, 600)}
+                        loading="lazy"
+                        decoding="async"
                         alt={featured.coverImageAlt || featured.title}
                         width={600}
                         height={300}

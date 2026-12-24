@@ -108,6 +108,8 @@ export default async function CategoryPage({ params }: Props) {
                   <div className="h-48 relative overflow-hidden bg-slate-100">
                     <img
                       src={coverSrc(post.coverImage, 600)}
+                      loading="lazy"
+                      decoding="async"
                       alt={post.coverImageAlt || post.title}
                       width={400}
                       height={200}
