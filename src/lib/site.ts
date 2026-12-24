@@ -21,6 +21,6 @@ export function pageMeta(path: string, title: string, description: string) {
 }
 
 // Google Analytics 4 measurement ID (G-XXXX). Empty = analytics off.
-export const GA_MEASUREMENT_ID = "G-MW0WWBMF9D";
+export const GA_MEASUREMENT_ID = "G-98F20PXH8D";
 // Google AdSense publisher ID (ca-pub-XXXX). Empty = no AdSense code on the site.
 export const ADSENSE_CLIENT = "ca-pub-5220591099681567";
