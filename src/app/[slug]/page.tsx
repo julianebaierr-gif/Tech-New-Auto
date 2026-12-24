@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { coverSrc } from "@/lib/img";
 import { getPostBySlug, getAllPosts, getRelatedPosts } from "@/lib/posts";
 import { ArrowLeft, ArrowRight, Calendar, Clock, Share2, Tag, BookOpen, ChevronRight, Bookmark } from "lucide-react";
 
@@ -236,7 +237,7 @@ export default async function BlogPostPage({ params }: Props) {
             </Link>
           </p>
           <div className="flex items-center gap-2">
-            <span className="text-slate-400 font-medium">Published in</span>
+            <span className="text-slate-500 font-medium">Published in</span>
             <Link
               href={`/category/${post.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`}
               className="font-bold uppercase text-blue-700 bg-blue-50 px-2.5 py-1 rounded border border-blue-200 hover:bg-blue-100 transition"
@@ -250,7 +251,7 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Featured Cover Image */}
       <div className="relative rounded-2xl overflow-hidden border border-slate-200 mb-8 shadow-lg bg-slate-100 aspect-16/9">
         <img
-          src={post.coverImage}
+          src={coverSrc(post.coverImage, 1200)}
           alt={post.coverImageAlt || post.title}
           width={1200}
           height={630}

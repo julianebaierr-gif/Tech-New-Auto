@@ -1,33 +1,30 @@
 # Com Pors
 
-> Com Pors is an independent technology journal delivering daily investigative journalism, software architecture blueprints, semiconductor analysis, and enterprise IT evaluations.
+> Plain-English guides to home networking, remote desktop, PC and Mac problems, computer hardware, security basics and AI text detectors.
 
-## Docs
+## About
 
-- [About Com Pors](https://www.compors.com/about/): Editorial standards, ethics policies, and newsroom mission.
-- [Editorial Masthead & Authors](https://www.compors.com/authors/): Information on contributing editors and systems researchers.
-- [Newsroom Contact](https://www.compors.com/contact/): Editorial desk inquiries, tips, and corrections.
-- [Sitemap](https://www.compors.com/sitemap.xml): Complete indexing of technical publications.
+- [About Com Pors](https://www.compors.com/about/): who runs the site and how articles are written and checked.
+- [Editorial policy](https://www.compors.com/editorial-policy/): sources, AI use, corrections.
+- [Contact](https://www.compors.com/contact/)
+- [Sitemap](https://www.compors.com/sitemap.xml)
 
-## Categories
+## Guides
 
-- [Artificial Intelligence](https://www.compors.com/category/artificial-intelligence/): Neural networks, frontier LLMs, autonomous agents, and generative machine learning.
-- [Software Engineering](https://www.compors.com/category/software-engineering/): High-throughput distributed systems, API architecture, and software design patterns.
-- [Cloud Computing](https://www.compors.com/category/cloud-computing/): Kubernetes orchestration, serverless microservices, and enterprise cloud infrastructure.
-- [Cybersecurity](https://www.compors.com/category/cybersecurity/): Zero trust network architecture, threat intelligence, and defensive tooling.
-- [Hardware & Semiconductors](https://www.compors.com/category/hardware-semiconductors/): Microprocessor architectures, AI accelerators, and silicon fabrication nodes.
-- [Future Tech](https://www.compors.com/category/future-tech/): Frontier computing, quantum processors, and neuromorphic silicon.
-- [Web Development](https://www.compors.com/category/web-development/): Full-stack engineering guides, web standards, and modern frameworks.
-
-## Optional
-
-- [Architecting the Silicon Era](https://www.compors.com/architecting-silicon-era-technology-1980s/): Analysis of 1980s computing architecture and microprocessor design.
-- [People Process Technology Framework](https://www.compors.com/scaling-systems-with-people-process-technology/): Organizational engineering and systems scaling principles.
-- [Instructional Technology Services](https://www.compors.com/instructional-technology-services-modern-enterprise-it/): Enterprise educational infrastructure and digital learning platforms.
-- [Granular Recovery Technology](https://www.compors.com/granular-recovery-technology-in-enterprise-systems/): Disaster recovery architectures and block-level backup design.
-- [Technology Solutions Professional Guide](https://www.compors.com/scaling-systems-with-a-technology-solutions-professional/): Cloud systems modernization and enterprise infrastructure consulting.
-- [Modern Technology Information Management Systems](https://www.compors.com/modern-technology-information-management-systems/): Enterprise data pipelines and governance frameworks.
-- [Engineering Managed Technology Services](https://www.compors.com/engineering-managed-technology-services-infrastructure/): Scalable managed infrastructure and operational reliability.
-- [Architecting Business Technology Solutions](https://www.compors.com/architecting-business-technology-solutions/): Enterprise solution blueprints and distributed workloads.
-- [Role of an Information Technology Specialist](https://www.compors.com/the-role-of-an-information-technology-specialist/): Systems administration, security, and infrastructure roles.
-
+- [Chrome Remote Desktop: Setup, Security and Common Problems](https://www.compors.com/scaling-remote-infrastructure-with-google-remote-desktop/): Set up Chrome Remote Desktop for your own PC or one-time support, keep it secure, and fix offline computers, black screens and lag.
+- [Every Mac Screenshot Shortcut, and How to Change Where They Save](https://www.compors.com/mastering-every-native-screen-shot-mac-shortcut/): All built-in Mac screenshot shortcuts: full screen, area, window, clipboard copy, screen recording, timer, and changing the save folder or format.
+- [Grammarly's AI Detector: What the Score Means and Its Limits](https://www.compors.com/grammarly-ai-detector-architectural-analysis/): What Grammarly's free AI detector score means, how reliable it is, how Authorship records your writing, and whether Grammarly gets work flagged.
+- [How Turnitin's AI Detector Works and How Far to Trust It](https://www.compors.com/engineering-realities-behind-ai-detector-turnitin/): How Turnitin's AI writing indicator works, what Turnitin says about false positives, and what to do if your own essay is flagged as AI.
+- [How to Fix a Slow Laptop: Find the Cause Before You Buy Anything](https://www.compors.com/practical-solutions-for-how-to-fix-slow-laptop-issues/): Find out why your laptop is slow with Task Manager: CPU, memory, disk or heat. What actually helps, from an SSD upgrade to cleaning the vents.
+- [How to Secure a Remote Desktop Connection on Windows](https://www.compors.com/architecting-a-secure-remote-desktop-connection/): Make Windows Remote Desktop safe: Network Level Authentication, strong sign-ins, account lockout, and a VPN or gateway instead of open port 3389.
+- [Intel Smart Response Technology: What It Is and Should You Use It](https://www.compors.com/smart-response-technology/): Intel Smart Response Technology cached a hard drive on a small SSD. How it worked, how to turn it off safely, and why a full SSD is better now.
+- [Modem vs Router: What Each Box Does and Whether You Need Both](https://www.compors.com/modem-vs-router-architecture-networking/): A modem connects you to your provider; a router shares that connection with your devices. How to tell them apart and when one box does both.
+- [Sora App Invite Codes: How They Worked and How to Avoid Scams](https://www.compors.com/sora-app-invite-codes-architecture-and-access-reality/): How Sora app invite codes worked after the 2025 invite-only launch, how to check current access, and the fake code, app and phishing scams to avoid.
+- [Surface Mount Technology (SMT): How Modern Circuit Boards Are Built](https://www.compors.com/surface-mount-technology/): How surface mount technology builds circuit boards: solder paste, pick and place, reflow, inspection, common defects, and SMT vs through-hole.
+- [Technology in the 1980s: The Chips and Gadgets That Shaped Today](https://www.compors.com/architecting-silicon-era-technology-1980s/): The IBM PC, Macintosh, CD, first mobile phone and TCP/IP: the key technology of the 1980s and the microchips that made it possible.
+- [What Guidance Identifies Federal Information Security Controls?](https://www.compors.com/federal-information-security-controls-guidance/): NIST SP 800-53 identifies federal information security controls. How it fits with FISMA, FIPS 199/200, the RMF, SP 800-171 and FedRAMP.
+- [What Is Malware? Types, How It Gets In, and How to Protect Yourself](https://www.compors.com/what-is-malware-architecture-threats-defense/): Malware explained: viruses, ransomware, spyware, trojans and infostealers, how they get in, warning signs, and the steps that keep you safe.
+- [What Is RAM? How Memory Affects Speed and How Much You Need](https://www.compors.com/understanding-what-is-ram-and-system-performance/): What RAM does, how it differs from storage, DDR4 vs DDR5 and speed ratings, how to check memory use, and how much RAM you actually need.
+- [What Is a Neural Network? How It Learns, Explained Without Maths](https://www.compors.com/demystifying-what-is-a-neural-network/): Neural networks explained without maths: neurons, weights, layers, how training works, the main types such as transformers, and their limits.
+- [What Is an Algorithm? A Plain Explanation with Examples and Big-O](https://www.compors.com/understanding-what-is-an-algorithm-in-software-design/): What an algorithm is, with everyday and computing examples, how binary search works, and how Big-O notation compares algorithm speed.
+- [Wi-Fi Speed Test Looks Fine but Still Lagging? What to Check](https://www.compors.com/architectural-realities-when-you-check-wifi-speed/): Speed test fine but calls and games still lag? Check latency, jitter, packet loss and bufferbloat, and fix the Wi-Fi problems behind them.

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { coverSrc } from "@/lib/img";
 import { getAllPosts } from "@/lib/posts";
 import type { Metadata } from "next";
 
@@ -48,7 +49,7 @@ export default function HomePage() {
             <article className="lg:col-span-7 bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition duration-300 flex flex-col group">
               <div className="h-72 sm:h-96 relative overflow-hidden bg-slate-100 aspect-16/9">
                 <img
-                  src={leadPost.coverImage}
+                  src={coverSrc(leadPost.coverImage, 800)}
                   alt={leadPost.coverImageAlt || leadPost.title}
                   width={800}
                   height={450}
@@ -110,7 +111,7 @@ export default function HomePage() {
               >
                 <div className="w-24 h-20 shrink-0 rounded-lg overflow-hidden bg-slate-100">
                   <img
-                    src={post.coverImage}
+                    src={coverSrc(post.coverImage, 200)}
                     alt={post.coverImageAlt || post.title}
                     width={96}
                     height={80}
@@ -151,7 +152,7 @@ export default function HomePage() {
                   <article className="md:col-span-6 bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-blue-500 hover:shadow-lg transition flex flex-col group">
                     <div className="h-52 relative overflow-hidden bg-slate-100">
                       <img
-                        src={featured.coverImage}
+                        src={coverSrc(featured.coverImage, 600)}
                         alt={featured.coverImageAlt || featured.title}
                         width={600}
                         height={300}
@@ -227,7 +228,7 @@ export default function HomePage() {
                   <article className="md:col-span-6 bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-blue-500 hover:shadow-lg transition flex flex-col group">
                     <div className="h-52 relative overflow-hidden bg-slate-100">
                       <img
-                        src={featured.coverImage}
+                        src={coverSrc(featured.coverImage, 600)}
                         alt={featured.coverImageAlt || featured.title}
                         width={600}
                         height={300}
@@ -303,7 +304,7 @@ export default function HomePage() {
                   <article className="md:col-span-6 bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-blue-500 hover:shadow-lg transition flex flex-col group">
                     <div className="h-52 relative overflow-hidden bg-slate-100">
                       <img
-                        src={featured.coverImage}
+                        src={coverSrc(featured.coverImage, 600)}
                         alt={featured.coverImageAlt || featured.title}
                         width={600}
                         height={300}

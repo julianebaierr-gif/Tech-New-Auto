@@ -1,9 +1,7 @@
-name: 12-Hour Site Crawl & Indexing Enforcer
+name: IndexNow ping on content change
 
 on:
-  schedule:
-    # Runs every 12 hours (06:00 UTC & 18:00 UTC / 11:00 AM & 11:00 PM PKT)
-    - cron: '0 6,18 * * *'
+  # No timed schedule: IndexNow should only hear about URLs when content changes.
   push:
     branches:
       - main

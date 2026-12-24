@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { coverSrc } from "@/lib/img";
 import { getAllPosts, getPostsByCategory } from "@/lib/posts";
 
 import { categories as configuredCategories } from "@/lib/categories";
@@ -106,7 +107,7 @@ export default async function CategoryPage({ params }: Props) {
                 >
                   <div className="h-48 relative overflow-hidden bg-slate-100">
                     <img
-                      src={post.coverImage}
+                      src={coverSrc(post.coverImage, 600)}
                       alt={post.coverImageAlt || post.title}
                       width={400}
                       height={200}

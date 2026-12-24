@@ -82,11 +82,12 @@ export function getAllPosts(): Post[] {
       }
     });
 
-  // Sort descending: Latest published post first, oldest published post last
+  // Newest first by last update (or publish date), then by creation time.
   return allPosts.sort((a, b) => {
-    const timeA = a.createdAt || new Date(a.date).getTime();
-    const timeB = b.createdAt || new Date(b.date).getTime();
-    return timeB - timeA;
+    const dA = new Date(a.updated || a.date).getTime();
+    const dB = new Date(b.updated || b.date).getTime();
+    if (dA !== dB) return dB - dA;
+    return (b.createdAt || 0) - (a.createdAt || 0);
   });
 }
 

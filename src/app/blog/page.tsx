@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { coverSrc } from "@/lib/img";
 import { getAllPosts } from "@/lib/posts";
 import { ArrowRight, Calendar, Clock, BookOpen } from "lucide-react";
 
@@ -65,7 +66,7 @@ export default function BlogListPage() {
             >
               <div className="h-52 relative overflow-hidden bg-slate-100">
                 <img
-                  src={post.coverImage}
+                  src={coverSrc(post.coverImage, 600)}
                   alt={post.coverImageAlt || post.title}
                   width={600}
                   height={350}
