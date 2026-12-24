@@ -6,6 +6,7 @@ import MainHeader from "@/components/MainHeader";
 import MainNavbar from "@/components/MainNavbar";
 import BreakingTicker from "@/components/BreakingTicker";
 import Footer from "@/components/Footer";
+import ThirdPartyScripts from "@/components/ThirdPartyScripts";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -129,6 +130,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <ThirdPartyScripts />
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import InfoPage from "@/components/InfoPage";
-import { pageMeta, CONTACT_EMAIL } from "@/lib/site";
+import { pageMeta, CONTACT_EMAIL, GA_MEASUREMENT_ID, ADSENSE_CLIENT } from "@/lib/site";
 
 export const metadata = pageMeta(
   "/privacy-policy/",
@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
       intro={
         <p>
           This page explains what happens to your data when you read www.compors.com. The short version: we
-          have no accounts, no newsletter, no analytics and no ads, and we set no cookies of our own.
+          have no accounts and no newsletter, and the cookies section below lists every third-party service that may set cookies.
         </p>
       }
     >
@@ -51,15 +51,48 @@ export default function PrivacyPolicyPage() {
 
       <section>
         <h2>Cookies and analytics</h2>
-        <p>
-          Com Pors does not set cookies and does not run analytics or tracking scripts. Our search box works
-          inside your browser and does not send what you type to us.
-        </p>
-        <p>
-          If we add analytics or advertising in the future (for example Google Analytics or Google AdSense), we
-          will update this page before doing so. Those services use cookies, and the updated policy will say
-          which ones and how to opt out.
-        </p>
+        {GA_MEASUREMENT_ID ? (
+          <p>
+            We use Google Analytics to count visits and see which articles are read, so we know what to improve.
+            Google Analytics sets cookies (such as <code>_ga</code>) and collects information like the pages you
+            view, how long you stay, your approximate location, device and browser. IP addresses are not stored by
+            Google Analytics 4. We do not use it to identify you. You can opt out with Google&rsquo;s{" "}
+            <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">browser add-on</a>. See{" "}
+            <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">
+              how Google uses data from sites that use its services
+            </a>
+            .
+          </p>
+        ) : (
+          <p>Com Pors does not run analytics or tracking scripts.</p>
+        )}
+        <p>Our search box works inside your browser and does not send what you type to us.</p>
+      </section>
+
+      <section>
+        <h2>Advertising</h2>
+        {ADSENSE_CLIENT ? (
+          <>
+            <p>
+              We show adverts through Google AdSense. Third-party vendors, including Google, use cookies to serve ads
+              based on your previous visits to this and other websites. Google&rsquo;s advertising cookies enable it
+              and its partners to serve ads to you based on your visits to this site and/or other sites on the
+              internet.
+            </p>
+            <p>
+              You can opt out of personalised advertising in Google&rsquo;s{" "}
+              <a href="https://adssettings.google.com/" rel="noopener">Ads Settings</a>, or opt out of some
+              third-party vendors&rsquo; use of cookies for personalised advertising at{" "}
+              <a href="https://www.aboutads.info/choices/" rel="noopener">www.aboutads.info</a>. Visitors in the
+              EEA, UK and Switzerland are asked for consent before personalised ads are shown.
+            </p>
+          </>
+        ) : (
+          <p>
+            The site currently shows no adverts. If we add advertising (for example Google AdSense), this section will
+            be updated first to explain the cookies involved and how to opt out.
+          </p>
+        )}
       </section>
 
       <section>
