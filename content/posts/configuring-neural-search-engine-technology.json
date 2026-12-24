@@ -1,5 +1,5 @@
 {
-  "title": "Neural Search Explained: How Semantic Search Engines Understand Meaning",
+  "title": "Neural Search Explained: How Semantic Search Understands Meaning",
   "excerpt": "Neural search finds results by meaning rather than exact words. How embeddings and vector databases make that work, why most real systems combine it with old-fashioned keyword search, and how it feeds AI chatbots with your own documents.",
   "coverImage": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMDYwMzI3fDB8MXxzZWFyY2h8M3x8bmV1cmFsJTIwc2VhcmNoJTIwZW5naW5lJTIwdGVjaG5vbG9neSUyMHNlcnZlciUyMGhhcmR3YXJlfGVufDB8MHx8fDE3OTExMTgzNTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
   "coverImageAlt": "A search bar on a screen above a cloud of connected data points",
