@@ -84,7 +84,8 @@ export default function PrivacyPolicyPage() {
               <a href="https://adssettings.google.com/" rel="noopener">Ads Settings</a>, or opt out of some
               third-party vendors&rsquo; use of cookies for personalised advertising at{" "}
               <a href="https://www.aboutads.info/choices/" rel="noopener">www.aboutads.info</a>. Visitors in the
-              EEA, UK and Switzerland are asked for consent before personalised ads are shown.
+              EEA, UK and Switzerland are asked for consent, through Google&rsquo;s consent message, before
+              personalised ads are shown to them.
             </p>
           </>
         ) : (
