@@ -19,7 +19,7 @@ export default function EditorialPolicyPage() {
         <h2>What we write about</h2>
         <p>
           We cover questions people actually ask about their own technology: home networking, remote access,
-          PC and Mac problems, computer hardware basics, security basics, and AI tools such as text detectors.
+          PC and Mac problems, computer hardware, security, AI tools, and the IT that small businesses and IT careers depend on.
           We would rather publish fewer, better articles than chase every search term.
         </p>
       </section>
@@ -27,7 +27,8 @@ export default function EditorialPolicyPage() {
       <section>
         <h2>Use of AI tools</h2>
         <p>
-          AI writing tools have been used to draft some articles. A draft is a starting point, not a finished
+          In December 2026 every article on the site was rewritten, with the help of AI tools, and its facts checked against primary sources, replacing
+          earlier drafts that had been produced largely with AI tools. AI writing tools may still be used to help draft articles. A draft is a starting point, not a finished
           article. Before publishing we edit the text, remove filler and anything we cannot support with a
           source, and check every technical claim. We do not publish AI output unedited and we do not use AI to
           invent quotes, reviews, test results or authors.

@@ -16,7 +16,8 @@ export default function AboutPage() {
         <p>
           Com Pors is a small, independent website that explains everyday technology in plain English: how your
           home network works, how to connect to a computer remotely and keep it safe, why a laptop slows down,
-          what RAM and algorithms actually are, and how AI text detectors judge writing.
+          what RAM and algorithms actually are, how AI tools work and where they fall short, and the IT basics a
+          small business needs.
         </p>
       }
     >

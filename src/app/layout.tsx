@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     default: "Com Pors | Tech Guides for Networking, PCs and Security",
     template: "%s | Com Pors",
   },
-  description: "Plain-English guides to home networking, remote desktop, PC and Mac problems, computer hardware, security basics and AI text detectors.",
+  description: "Plain-English guides to home networking, remote access, PC and Mac problems, hardware, security, AI tools and business IT.",
 
   authors: [{ name: "Com Pors Team", url: `${siteUrl}/about/` }],
   creator: "Com Pors",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Com Pors",
     title: "Com Pors | Tech Guides for Networking, PCs and Security",
-    description: "Plain-English guides to home networking, remote desktop, PC and Mac problems, computer hardware, security basics and AI text detectors.",
+    description: "Plain-English guides to home networking, remote access, PC and Mac problems, hardware, security, AI tools and business IT.",
     images: [
       {
         url: `${siteUrl}/og-image.jpg`,
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Com Pors | Tech Guides for Networking, PCs and Security",
-    description: "Plain-English guides to home networking, remote desktop, PC and Mac problems, computer hardware, security basics and AI text detectors.",
+    description: "Plain-English guides to home networking, remote access, PC and Mac problems, hardware, security, AI tools and business IT.",
     images: [`${siteUrl}/og-image.jpg`],
   },
   robots: {

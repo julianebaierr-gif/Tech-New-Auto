@@ -1,6 +1,6 @@
 # Com Pors
 
-> Plain-English guides to home networking, remote desktop, PC and Mac problems, computer hardware, security basics and AI text detectors.
+> Plain-English guides to home networking, remote access, PC and Mac problems, computer hardware, security, AI tools and running IT for a business.
 
 ## About
 
@@ -9,22 +9,70 @@
 - [Contact](https://www.compors.com/contact/)
 - [Sitemap](https://www.compors.com/sitemap.xml)
 
-## Guides
 
-- [Chrome Remote Desktop: Setup, Security and Common Problems](https://www.compors.com/scaling-remote-infrastructure-with-google-remote-desktop/): Set up Chrome Remote Desktop for your own PC or one-time support, keep it secure, and fix offline computers, black screens and lag.
-- [Every Mac Screenshot Shortcut, and How to Change Where They Save](https://www.compors.com/mastering-every-native-screen-shot-mac-shortcut/): All built-in Mac screenshot shortcuts: full screen, area, window, clipboard copy, screen recording, timer, and changing the save folder or format.
+## Artificial Intelligence
+
+- [AI Writing Tools: Types, Real Limits and How to Choose One](https://www.compors.com/architecting-systems-ai-writing-tools-updates/): The main kinds of AI writing tools, what each is good and bad at, privacy and ownership points, and how to pick one that fits your work.
+- [Character AI Alternatives: Types of AI Chat Apps and How to Choose Safely](https://www.compors.com/evaluating-modern-character-ai-alternatives/): The main types of Character.AI alternatives, what to compare, privacy and age rules, and how to run AI characters on your own computer.
+- [Chat With AI: How Chatbots Work and How to Get Better Answers](https://www.compors.com/architecting-scalable-systems-chat-with-ai/): How AI chatbots such as ChatGPT, Gemini and Claude produce answers, why they sometimes make things up, how to write better prompts, and what not to share.
+- [ChatGPT Plus Cost: What You Pay, What You Get, and Who Needs It](https://www.compors.com/evaluating-the-true-practical-chatgpt-plus-cost/): What ChatGPT Plus costs, what it adds over the free plan, how it compares with Go, Pro and Business, and how to decide if it is worth it.
+- [Free AI Image Generators: What You Get, the Limits, and Usage Rights](https://www.compors.com/evaluating-modern-ai-generator-free-tools-in-systems/): What free AI image generators offer: credits, watermarks, resolution limits, commercial use rights, privacy, and running models locally.
+- [Free AI Resume Builders: What They Do Well and Where They Fall Short](https://www.compors.com/architecting-ai-resume-builder-free/): What free AI resume builders can and cannot do, the catches in free plans, how applicant tracking systems read resumes, and editing tips.
 - [Grammarly's AI Detector: What the Score Means and Its Limits](https://www.compors.com/grammarly-ai-detector-architectural-analysis/): What Grammarly's free AI detector score means, how reliable it is, how Authorship records your writing, and whether Grammarly gets work flagged.
 - [How Turnitin's AI Detector Works and How Far to Trust It](https://www.compors.com/engineering-realities-behind-ai-detector-turnitin/): How Turnitin's AI writing indicator works, what Turnitin says about false positives, and what to do if your own essay is flagged as AI.
-- [How to Fix a Slow Laptop: Find the Cause Before You Buy Anything](https://www.compors.com/practical-solutions-for-how-to-fix-slow-laptop-issues/): Find out why your laptop is slow with Task Manager: CPU, memory, disk or heat. What actually helps, from an SSD upgrade to cleaning the vents.
-- [How to Secure a Remote Desktop Connection on Windows](https://www.compors.com/architecting-a-secure-remote-desktop-connection/): Make Windows Remote Desktop safe: Network Level Authentication, strong sign-ins, account lockout, and a VPN or gateway instead of open port 3389.
-- [Intel Smart Response Technology: What It Is and Should You Use It](https://www.compors.com/smart-response-technology/): Intel Smart Response Technology cached a hard drive on a small SSD. How it worked, how to turn it off safely, and why a full SSD is better now.
-- [Modem vs Router: What Each Box Does and Whether You Need Both](https://www.compors.com/modem-vs-router-architecture-networking/): A modem connects you to your provider; a router shares that connection with your devices. How to tell them apart and when one box does both.
+- [Neural Search Explained: How Semantic Search Engines Understand Meaning](https://www.compors.com/configuring-neural-search-engine-technology/): How neural (semantic) search works: embeddings, vector databases, hybrid search, re-ranking, and how it feeds AI answers from your data.
 - [Sora App Invite Codes: How They Worked and How to Avoid Scams](https://www.compors.com/sora-app-invite-codes-architecture-and-access-reality/): How Sora app invite codes worked after the 2025 invite-only launch, how to check current access, and the fake code, app and phishing scams to avoid.
-- [Surface Mount Technology (SMT): How Modern Circuit Boards Are Built](https://www.compors.com/surface-mount-technology/): How surface mount technology builds circuit boards: solder paste, pick and place, reflow, inspection, common defects, and SMT vs through-hole.
-- [Technology in the 1980s: The Chips and Gadgets That Shaped Today](https://www.compors.com/architecting-silicon-era-technology-1980s/): The IBM PC, Macintosh, CD, first mobile phone and TCP/IP: the key technology of the 1980s and the microchips that made it possible.
+- [The Best AI Apps for Work, by Task: What Each Kind Is Good For](https://www.compors.com/evaluating-best-ai-apps-for-modern-software-work/): AI apps for work grouped by task: assistants, coding, meeting notes, research, writing and images, plus what to check before paying.
+- [What Is a Neural Network? How It Learns, Explained Without Maths](https://www.compors.com/demystifying-what-is-a-neural-network/): Neural networks explained without maths: neurons, weights, layers, how training works, the main types such as transformers, and their limits.
+
+## Cloud Computing
+
+- [Business Technology Solutions: The IT a Small Business Actually Needs](https://www.compors.com/architecting-business-technology-solutions/): The core technology a small business needs: email and domain, file storage, backups, devices, security basics, and when to hire IT help.
+- [Chrome Remote Desktop: Setup, Security and Common Problems](https://www.compors.com/scaling-remote-infrastructure-with-google-remote-desktop/): Set up Chrome Remote Desktop for your own PC or one-time support, keep it secure, and fix offline computers, black screens and lag.
+- [Data Center Basics: Power, Cooling, PUE and the Choices Behind Them](https://www.compors.com/optimizing-modern-data-center-solutions-for-scale/): How data centers work: power and backup, air and liquid cooling, what PUE measures, Uptime tiers, and colocation versus cloud.
+- [Granular Recovery Technology: Restoring One File, Email or Record](https://www.compors.com/granular-recovery-technology-in-enterprise-systems/): What granular recovery (GRT) is, how backup software restores single emails, files and directory objects, and how to test it.
+- [How to Secure a Remote Desktop Connection on Windows](https://www.compors.com/architecting-a-secure-remote-desktop-connection/): Make Windows Remote Desktop safe: Network Level Authentication, strong sign-ins, account lockout, and a VPN or gateway instead of open port 3389.
+- [Managed IT Services: What an MSP Does and How to Choose One](https://www.compors.com/engineering-managed-technology-services-infrastructure/): What managed IT service providers (MSPs) do, how pricing works, what a good SLA includes, and the questions to ask before signing.
+
+## Cybersecurity
+
+- [Enterprise Cyber Security Solutions: The Main Categories Explained](https://www.compors.com/engineering-resilient-enterprise-cyber-security-solutions/): A plain map of enterprise security tools: identity, endpoint, email, network, cloud, data, monitoring and backup, and where to start.
+- [Technology Insurance Explained: Tech E&O and Cyber Cover for IT Firms](https://www.compors.com/configuring-technology-insurance-company-infrastructure/): What technology insurance covers for IT and software firms: tech E&O, cyber liability, how they differ, and what insurers ask about.
 - [What Guidance Identifies Federal Information Security Controls?](https://www.compors.com/federal-information-security-controls-guidance/): NIST SP 800-53 identifies federal information security controls. How it fits with FISMA, FIPS 199/200, the RMF, SP 800-171 and FedRAMP.
 - [What Is Malware? Types, How It Gets In, and How to Protect Yourself](https://www.compors.com/what-is-malware-architecture-threats-defense/): Malware explained: viruses, ransomware, spyware, trojans and infostealers, how they get in, warning signs, and the steps that keep you safe.
+
+## Future Tech
+
+- [New Battery Technology: Solid-State, Sodium-Ion, LFP and What Is Real](https://www.compors.com/new-battery-technology/): New battery technology explained: LFP, sodium-ion, silicon anodes and solid-state cells, what each improves, and how to read the hype.
+- [Quantum Computing Applications: What It Can and Cannot Do Yet](https://www.compors.com/quantum-computing-applications-in-modern-enterprise-it/): A realistic look at quantum computing applications, why error correction matters, and why post-quantum cryptography needs action now.
+
+## Hardware & Semiconductors
+
+- [Automated Visual Inspection: How Machine Vision Finds Defects](https://www.compors.com/automated-visual-inspection-technology/): How automated visual inspection works in factories: cameras, lighting, rule-based and deep learning vision, where it is used, and how to plan a system.
+- [Electronic Engineering Technology Degree: What You Study and Where It Leads](https://www.compors.com/electronic-engineering-technology/): What an electronic engineering technology (EET) degree covers, how it differs from electrical engineering, accreditation and careers.
+- [Every Mac Screenshot Shortcut, and How to Change Where They Save](https://www.compors.com/mastering-every-native-screen-shot-mac-shortcut/): All built-in Mac screenshot shortcuts: full screen, area, window, clipboard copy, screen recording, timer, and changing the save folder or format.
+- [How to Fix a Slow Laptop: Find the Cause Before You Buy Anything](https://www.compors.com/practical-solutions-for-how-to-fix-slow-laptop-issues/): Find out why your laptop is slow with Task Manager: CPU, memory, disk or heat. What actually helps, from an SSD upgrade to cleaning the vents.
+- [How to Read Chip Industry News: Nodes, Foundries and Yields Explained](https://www.compors.com/chip-industry-updates-today-manufacturing-realities/): The background you need to follow chip industry news: who makes chips, what "3 nm" and "2 nm" really mean, why yields matter, EUV, packaging and HBM.
+- [Integrated Device Technology (IDT): The Chip Company and Its Products](https://www.compors.com/integrated-device-technology/): Integrated Device Technology (IDT) was a US chip maker known for timing and memory interface chips. Its history, products and Renesas deal.
+- [Intel Smart Response Technology: What It Is and Should You Use It](https://www.compors.com/smart-response-technology/): Intel Smart Response Technology cached a hard drive on a small SSD. How it worked, how to turn it off safely, and why a full SSD is better now.
+- [Modem vs Router: What Each Box Does and Whether You Need Both](https://www.compors.com/modem-vs-router-architecture-networking/): A modem connects you to your provider; a router shares that connection with your devices. How to tell them apart and when one box does both.
+- [Surface Mount Technology (SMT): How Modern Circuit Boards Are Built](https://www.compors.com/surface-mount-technology/): How surface mount technology builds circuit boards: solder paste, pick and place, reflow, inspection, common defects, and SMT vs through-hole.
+- [Technology in the 1980s: The Chips and Gadgets That Shaped Today](https://www.compors.com/architecting-silicon-era-technology-1980s/): The IBM PC, Macintosh, CD, first mobile phone and TCP/IP: the key technology of the 1980s and the microchips that made it possible.
 - [What Is RAM? How Memory Affects Speed and How Much You Need](https://www.compors.com/understanding-what-is-ram-and-system-performance/): What RAM does, how it differs from storage, DDR4 vs DDR5 and speed ratings, how to check memory use, and how much RAM you actually need.
-- [What Is a Neural Network? How It Learns, Explained Without Maths](https://www.compors.com/demystifying-what-is-a-neural-network/): Neural networks explained without maths: neurons, weights, layers, how training works, the main types such as transformers, and their limits.
-- [What Is an Algorithm? A Plain Explanation with Examples and Big-O](https://www.compors.com/understanding-what-is-an-algorithm-in-software-design/): What an algorithm is, with everyday and computing examples, how binary search works, and how Big-O notation compares algorithm speed.
 - [Wi-Fi Speed Test Looks Fine but Still Lagging? What to Check](https://www.compors.com/architectural-realities-when-you-check-wifi-speed/): Speed test fine but calls and games still lag? Check latency, jitter, packet loss and bufferbloat, and fix the Wi-Fi problems behind them.
+
+## Software Engineering
+
+- [Custom Software Development vs Off-the-Shelf SaaS: How to Decide](https://www.compors.com/scaling-systems-with-custom-software-services/): Custom software or SaaS? When building is worth it, real costs over time, low-code options, choosing a developer, and contract points.
+- [Information Management Systems: What They Are and How They Fit Together](https://www.compors.com/modern-technology-information-management-systems/): What information management means, the main systems (ERP, CRM, document management, data warehouses), governance basics and tool choice.
+- [Instructional Technology Services: What They Do in Schools and Universities](https://www.compors.com/instructional-technology-services-modern-enterprise-it/): What instructional technology teams do: learning management systems, classroom tech, course design, accessibility and training.
+- [People, Process, Technology: How to Use the Framework in Practice](https://www.compors.com/scaling-systems-with-people-process-technology/): The people, process, technology framework explained: its origins, why tool-first projects fail, and a practical way to apply it.
+- [What Does an IT Specialist Do? Duties, Skills and How to Start](https://www.compors.com/the-role-of-an-information-technology-specialist/): What an IT specialist does day to day, common specialisms, the skills and certifications employers want, and practical ways to start.
+- [What Is a Technology Solutions Professional? Role, Skills and Path](https://www.compors.com/scaling-systems-with-a-technology-solutions-professional/): What a technology solutions professional does, how the role compares with solutions architects, the skills and certifications, and paths in.
+- [What Is an Algorithm? A Plain Explanation with Examples and Big-O](https://www.compors.com/understanding-what-is-an-algorithm-in-software-design/): What an algorithm is, with everyday and computing examples, how binary search works, and how Big-O notation compares algorithm speed.
+
+## Web Development
+
+- [Best Website Builder for Your Project: Builders vs WordPress vs Code](https://www.compors.com/choosing-the-best-website-builder-for-production/): Wix or Squarespace, WordPress, Shopify or a coded site? Costs, ownership, upkeep, SEO and speed compared, with questions to ask first.
+- [SEO Ranking Software: What Rank Trackers Measure and How to Choose](https://www.compors.com/architecting-scalable-seo-ranking-software-systems/): How rank tracking software works, why its positions differ from yours, what Google Search Console gives free, and how to pick a tool.
+- [SEO for Technology Companies: A Practical Guide for SaaS and IT Firms](https://www.compors.com/seo-for-technology-companies-enterprise-strategies/): SEO for SaaS and IT companies: technical foundations, use-case and comparison pages, documentation, expert content, links and measurement.
